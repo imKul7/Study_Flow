@@ -37,37 +37,42 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
+  --background: #0f172a;
+  --foreground: #e5e7eb;
 
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
+  --card: #0f172a;
+  --card-foreground: #e5e7eb;
 
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
+  --popover: #0f172a;
+  --popover-foreground: #e5e7eb;
 
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
+  --primary: #7c3aed;
+  --primary-foreground: #ffffff;
 
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
+  --secondary: #1e293b;
+  --secondary-foreground: #e5e7eb;
 
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
 
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --accent: #1e293b;
+  --accent-foreground: #e5e7eb;
 
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: rgba(148, 163, 184, 0.24);
+  --input: rgba(148, 163, 184, 0.3);
+  --ring: #6366f1;
 
-  --destructive: oklch(0.704 0.191 22.216);
+  --destructive: #ef4444;
 }
 
 * {
   border-color: var(--border);
   outline-color: var(--ring);
+}
+
+html {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
 }
 
 body {
@@ -77,11 +82,460 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-html {
-  font-family: var(--font-sans);
-  scroll-behavior: smooth;
+/* =========================
+   STUDYFLOW DARK MODE GLOBAL
+   ========================= */
+
+.dark,
+.dark body,
+.dark #root {
+  background: #0f172a !important;
+  color: #e5e7eb !important;
 }
 
+/* Layout utama */
+.dark aside,
+.dark header,
+.dark main,
+.dark .studyflow-scroll {
+  background-color: #0f172a !important;
+  color: #e5e7eb !important;
+}
+
+/* Matikan background gradient terang dari wrapper layout */
+.dark [class*="radial-gradient"],
+.dark [class*="linear-gradient"],
+.dark [class*="bg-["] {
+  background: #0f172a !important;
+}
+
+/* Support shadcn / CSS variable classes */
+.dark .bg-background,
+.dark .bg-card,
+.dark .bg-popover,
+.dark .bg-muted,
+.dark .bg-accent,
+.dark .bg-secondary {
+  background-color: #0f172a !important;
+  color: #e5e7eb !important;
+}
+
+.dark .text-card-foreground,
+.dark .text-popover-foreground,
+.dark .text-muted-foreground,
+.dark .text-accent-foreground,
+.dark .text-secondary-foreground,
+.dark .text-foreground {
+  color: #e5e7eb !important;
+}
+
+.dark .border-border,
+.dark .border-input {
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+/* Surface utama seperti card, page header, sidebar box */
+.dark .bg-white,
+.dark .bg-white\/60,
+.dark .bg-white\/70,
+.dark .bg-white\/75,
+.dark .bg-white\/80,
+.dark .bg-white\/85,
+.dark .bg-white\/90,
+.dark .bg-slate-50,
+.dark .bg-gray-50,
+.dark .bg-zinc-50,
+.dark .bg-neutral-50 {
+  background-color: #0f172a !important;
+  color: #e5e7eb !important;
+}
+
+/* Surface kedua / box dalam */
+.dark .bg-slate-100,
+.dark .bg-gray-100,
+.dark .bg-zinc-100,
+.dark .bg-neutral-100,
+.dark .bg-slate-200,
+.dark .bg-gray-200,
+.dark .bg-zinc-200,
+.dark .bg-neutral-200 {
+  background-color: #1e293b !important;
+  color: #e5e7eb !important;
+}
+
+/* Force untuk elemen Card shadcn yang masih putih */
+.dark [class*="rounded"][class*="border"][class*="bg-card"],
+.dark [class*="rounded"][class*="border"][class*="bg-white"],
+.dark [class*="rounded"][class*="border"][class*="bg-slate-50"],
+.dark [class*="rounded"][class*="border"][class*="bg-gray-50"] {
+  background-color: #0f172a !important;
+  color: #e5e7eb !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+/* Dashboard card/header yang masih kelihatan abu/putih */
+.dark .rounded-\[2rem\],
+.dark .rounded-3xl,
+.dark .rounded-2xl {
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+/* Jangan biarkan card transparan jadi abu terang */
+.dark .backdrop-blur,
+.dark .backdrop-blur-xl {
+  background-color: #0f172a !important;
+}
+
+/* Soft colored surface */
+.dark .bg-indigo-50 {
+  background-color: rgba(67, 56, 202, 0.22) !important;
+}
+
+.dark .bg-violet-50 {
+  background-color: rgba(109, 40, 217, 0.22) !important;
+}
+
+.dark .bg-purple-50 {
+  background-color: rgba(126, 34, 206, 0.22) !important;
+}
+
+.dark .bg-emerald-50,
+.dark .bg-green-50 {
+  background-color: rgba(5, 150, 105, 0.18) !important;
+}
+
+.dark .bg-red-50 {
+  background-color: rgba(220, 38, 38, 0.18) !important;
+}
+
+.dark .bg-orange-50,
+.dark .bg-amber-50,
+.dark .bg-yellow-50 {
+  background-color: rgba(217, 119, 6, 0.18) !important;
+}
+
+.dark .bg-blue-50,
+.dark .bg-sky-50,
+.dark .bg-cyan-50 {
+  background-color: rgba(37, 99, 235, 0.18) !important;
+}
+
+/* Jangan ubah tombol utama */
+.dark .bg-indigo-600,
+.dark .bg-violet-600,
+.dark .bg-purple-600,
+.dark .bg-blue-600,
+.dark .bg-emerald-600,
+.dark .bg-green-600,
+.dark .bg-red-500,
+.dark .bg-red-600 {
+  color: #ffffff !important;
+}
+
+/* Border */
+.dark .border,
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-200\/70,
+.dark .border-slate-200\/80,
+.dark .border-slate-300,
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300,
+.dark .border-zinc-200,
+.dark .border-neutral-200,
+.dark .border-white\/50,
+.dark .border-white\/60,
+.dark .border-white\/70,
+.dark .border-indigo-100,
+.dark .border-indigo-200 {
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+/* Teks utama */
+.dark .text-slate-950,
+.dark .text-gray-950,
+.dark .text-zinc-950,
+.dark .text-neutral-950,
+.dark .text-slate-900,
+.dark .text-gray-900,
+.dark .text-zinc-900,
+.dark .text-neutral-900,
+.dark .text-slate-800,
+.dark .text-gray-800,
+.dark .text-zinc-800,
+.dark .text-neutral-800,
+.dark .text-black {
+  color: #f8fafc !important;
+}
+
+/* Teks medium */
+.dark .text-slate-700,
+.dark .text-gray-700,
+.dark .text-zinc-700,
+.dark .text-neutral-700,
+.dark .text-slate-600,
+.dark .text-gray-600,
+.dark .text-zinc-600,
+.dark .text-neutral-600 {
+  color: #cbd5e1 !important;
+}
+
+/* Teks muted */
+.dark .text-slate-500,
+.dark .text-gray-500,
+.dark .text-zinc-500,
+.dark .text-neutral-500,
+.dark .text-slate-400,
+.dark .text-gray-400,
+.dark .text-zinc-400,
+.dark .text-neutral-400 {
+  color: #94a3b8 !important;
+}
+
+/* Teks warna badge */
+.dark .text-indigo-700,
+.dark .text-violet-700,
+.dark .text-purple-700 {
+  color: #c4b5fd !important;
+}
+
+.dark .text-indigo-600,
+.dark .text-violet-600,
+.dark .text-purple-600 {
+  color: #a78bfa !important;
+}
+
+.dark .text-emerald-700,
+.dark .text-green-700 {
+  color: #86efac !important;
+}
+
+.dark .text-emerald-600,
+.dark .text-green-600 {
+  color: #4ade80 !important;
+}
+
+.dark .text-red-700,
+.dark .text-red-600,
+.dark .text-red-500 {
+  color: #fca5a5 !important;
+}
+
+.dark .text-orange-700,
+.dark .text-orange-600,
+.dark .text-amber-700,
+.dark .text-amber-600,
+.dark .text-yellow-700 {
+  color: #fcd34d !important;
+}
+
+.dark .text-blue-700,
+.dark .text-blue-600,
+.dark .text-blue-500,
+.dark .text-sky-700,
+.dark .text-cyan-700 {
+  color: #93c5fd !important;
+}
+
+/* Form */
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #020617 !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+  background-color: #0f172a !important;
+  border-color: #6366f1 !important;
+}
+
+/* Fix icon/tombol input tanggal dan jam di dark mode */
+.dark input[type="date"],
+.dark input[type="time"],
+.dark input[type="datetime-local"],
+.dark input[type="month"],
+.dark input[type="week"] {
+  color-scheme: dark;
+  background-color: #020617 !important;
+  color: #f8fafc !important;
+}
+
+.dark input[type="date"]::-webkit-calendar-picker-indicator,
+.dark input[type="time"]::-webkit-calendar-picker-indicator,
+.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+.dark input[type="month"]::-webkit-calendar-picker-indicator,
+.dark input[type="week"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.7) contrast(1.1);
+  opacity: 0.95;
+  cursor: pointer;
+}
+
+.dark input[type="date"]::-webkit-calendar-picker-indicator:hover,
+.dark input[type="time"]::-webkit-calendar-picker-indicator:hover,
+.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover,
+.dark input[type="month"]::-webkit-calendar-picker-indicator:hover,
+.dark input[type="week"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Button putih / abu */
+.dark button.bg-white,
+.dark button.bg-slate-50,
+.dark button.bg-gray-50,
+.dark button.bg-slate-100,
+.dark button.bg-gray-100,
+.dark button.bg-card,
+.dark button.bg-background {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+/* Hover abu-abu */
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-gray-50:hover,
+.dark .hover\:bg-slate-100:hover,
+.dark .hover\:bg-gray-100:hover {
+  background-color: #1e293b !important;
+}
+
+/* Progress bar / muted line */
+.dark .bg-slate-200,
+.dark .bg-gray-200,
+.dark .bg-slate-300,
+.dark .bg-gray-300 {
+  background-color: #334155 !important;
+}
+
+/* Progress warna tetap terang */
+.dark .bg-indigo-500,
+.dark .bg-violet-500,
+.dark .bg-purple-500,
+.dark .bg-emerald-500,
+.dark .bg-green-500,
+.dark .bg-blue-500,
+.dark .bg-cyan-500 {
+  filter: brightness(1.05);
+}
+
+/* Overlay modal tetap */
+.dark .bg-black\/40,
+.dark .bg-black\/50 {
+  background-color: rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Shadow dikurangi */
+.dark .shadow-sm,
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl,
+.dark .shadow-2xl,
+.dark [class*="shadow-"] {
+  box-shadow: none !important;
+}
+
+/* Notifikasi */
+.dark .border-green-200.bg-green-50 {
+  background-color: rgba(5, 150, 105, 0.18) !important;
+  border-color: rgba(74, 222, 128, 0.35) !important;
+  color: #86efac !important;
+}
+
+.dark .border-red-200.bg-red-50 {
+  background-color: rgba(220, 38, 38, 0.18) !important;
+  border-color: rgba(248, 113, 113, 0.35) !important;
+  color: #fca5a5 !important;
+}
+
+/* Sidebar active tetap ungu */
+.dark .from-indigo-600,
+.dark .to-violet-600,
+.dark .from-violet-600,
+.dark .to-purple-600 {
+  color: #ffffff !important;
+}
+
+/* FullCalendar dark mode */
+.dark .fc {
+  color: #e5e7eb !important;
+}
+
+.dark .fc .fc-toolbar-title {
+  color: #f8fafc !important;
+}
+
+.dark .fc .fc-scrollgrid,
+.dark .fc .fc-daygrid-day,
+.dark .fc .fc-col-header-cell {
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+.dark .fc .fc-daygrid-day-frame,
+.dark .fc .fc-col-header-cell-cushion,
+.dark .fc .fc-daygrid-day-number {
+  color: #e5e7eb !important;
+}
+
+.dark .fc .fc-day-today {
+  background-color: rgba(99, 102, 241, 0.18) !important;
+}
+
+.dark .fc .fc-daygrid-day:hover {
+  background-color: rgba(99, 102, 241, 0.1) !important;
+}
+
+.dark .fc .fc-highlight {
+  background-color: rgba(99, 102, 241, 0.22) !important;
+}
+
+/* Fix tombol tanggal FullCalendar di dark mode */
+.dark .fc .fc-button,
+.dark .fc .fc-button-primary {
+  background-color: #334155 !important;
+  border-color: #475569 !important;
+  color: #f8fafc !important;
+  box-shadow: none !important;
+}
+
+.dark .fc .fc-button:hover,
+.dark .fc .fc-button:focus,
+.dark .fc .fc-button-primary:hover,
+.dark .fc .fc-button-primary:focus {
+  background-color: #475569 !important;
+  border-color: #64748b !important;
+  color: #ffffff !important;
+}
+
+.dark .fc .fc-button-primary:not(:disabled).fc-button-active,
+.dark .fc .fc-button-primary:not(:disabled):active {
+  background-color: #6366f1 !important;
+  border-color: #818cf8 !important;
+  color: #ffffff !important;
+}
+
+.dark .fc .fc-button:disabled,
+.dark .fc .fc-button-primary:disabled {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #94a3b8 !important;
+  opacity: 0.75 !important;
+}
+
+.dark .fc-event {
+  color: #ffffff !important;
+}
+
+/* Scrollbar */
 section[id] {
   scroll-margin-top: 7rem;
 }
@@ -100,7 +554,11 @@ section[id] {
 }
 
 .studyflow-scroll::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(99, 102, 241, 0.5), rgba(20, 184, 166, 0.45));
+  background: linear-gradient(
+    180deg,
+    rgba(99, 102, 241, 0.5),
+    rgba(20, 184, 166, 0.45)
+  );
   border: 3px solid transparent;
   border-radius: 999px;
   background-clip: padding-box;
@@ -112,4 +570,262 @@ input,
 select,
 textarea {
   outline-offset: 2px;
+}
+
+/* =========================
+   StudyFlow Global Dark Mode
+   ========================= */
+
+body.studyflow-dark {
+  background: #020617 !important;
+  color: #e5e7eb !important;
+}
+
+body.studyflow-dark #root {
+  background: #020617 !important;
+  color: #e5e7eb !important;
+}
+
+/* Layout utama */
+body.studyflow-dark aside,
+body.studyflow-dark header,
+body.studyflow-dark main {
+  background-color: #0f172a !important;
+  color: #e5e7eb !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+/* Card dan background putih */
+body.studyflow-dark .bg-white,
+body.studyflow-dark .bg-white\/80,
+body.studyflow-dark .bg-white\/85,
+body.studyflow-dark .bg-white\/90,
+body.studyflow-dark .bg-white\/92,
+body.studyflow-dark .bg-slate-50,
+body.studyflow-dark .bg-slate-50\/80,
+body.studyflow-dark .bg-gray-50 {
+  background-color: #0f172a !important;
+  color: #e5e7eb !important;
+}
+
+/* Card transparan/light yang biasanya bikin teks nyatu */
+body.studyflow-dark .bg-emerald-50\/60,
+body.studyflow-dark .bg-rose-50\/50,
+body.studyflow-dark .bg-indigo-50\/60,
+body.studyflow-dark .bg-blue-50\/60,
+body.studyflow-dark .bg-violet-50\/60,
+body.studyflow-dark .bg-amber-50\/60 {
+  background-color: #111827 !important;
+}
+
+/* Badge tetap terbaca di dark mode */
+body.studyflow-dark .bg-indigo-50 {
+  background-color: rgba(79, 70, 229, 0.18) !important;
+}
+
+body.studyflow-dark .bg-blue-50 {
+  background-color: rgba(37, 99, 235, 0.18) !important;
+}
+
+body.studyflow-dark .bg-emerald-50 {
+  background-color: rgba(5, 150, 105, 0.18) !important;
+}
+
+body.studyflow-dark .bg-rose-50 {
+  background-color: rgba(225, 29, 72, 0.18) !important;
+}
+
+body.studyflow-dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.18) !important;
+}
+
+body.studyflow-dark .bg-violet-50 {
+  background-color: rgba(124, 58, 237, 0.18) !important;
+}
+
+/* Text dark mode */
+body.studyflow-dark .text-slate-950,
+body.studyflow-dark .text-slate-900,
+body.studyflow-dark .text-slate-800,
+body.studyflow-dark .text-gray-950,
+body.studyflow-dark .text-gray-900,
+body.studyflow-dark .text-gray-800 {
+  color: #f8fafc !important;
+}
+
+body.studyflow-dark .text-slate-700,
+body.studyflow-dark .text-slate-600,
+body.studyflow-dark .text-slate-500,
+body.studyflow-dark .text-slate-400,
+body.studyflow-dark .text-gray-700,
+body.studyflow-dark .text-gray-600,
+body.studyflow-dark .text-gray-500 {
+  color: #cbd5e1 !important;
+}
+
+/* Tugas yang completed jangan terlalu pudar */
+body.studyflow-dark .line-through {
+  color: #cbd5e1 !important;
+  opacity: 0.75 !important;
+}
+
+/* Border */
+body.studyflow-dark .border,
+body.studyflow-dark .border-slate-200,
+body.studyflow-dark .border-slate-200\/80,
+body.studyflow-dark .border-white\/70 {
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+/* Input, textarea, select */
+body.studyflow-dark input,
+body.studyflow-dark textarea,
+body.studyflow-dark select {
+  background-color: #020617 !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+}
+
+body.studyflow-dark input::placeholder,
+body.studyflow-dark textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Biar icon kalender / jam bawaan browser kelihatan */
+body.studyflow-dark input[type="date"],
+body.studyflow-dark input[type="time"] {
+  color-scheme: dark;
+}
+
+body.studyflow-dark input[type="date"]::-webkit-calendar-picker-indicator,
+body.studyflow-dark input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.75;
+}
+
+/* Button putih di dark mode */
+body.studyflow-dark button.bg-white {
+  background-color: #111827 !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+body.studyflow-dark button.bg-white:hover {
+  background-color: #1e293b !important;
+}
+
+/* FullCalendar dark mode */
+body.studyflow-dark .fc {
+  color: #e5e7eb !important;
+}
+
+body.studyflow-dark .fc .fc-toolbar-title {
+  color: #f8fafc !important;
+}
+
+body.studyflow-dark .fc-theme-standard .fc-scrollgrid,
+body.studyflow-dark .fc-theme-standard td,
+body.studyflow-dark .fc-theme-standard th {
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+body.studyflow-dark .fc .fc-col-header-cell {
+  background-color: #111827 !important;
+  color: #f8fafc !important;
+}
+
+body.studyflow-dark .fc .fc-daygrid-day {
+  background-color: #0f172a !important;
+}
+
+body.studyflow-dark .fc .fc-day-other {
+  background-color: #0b1120 !important;
+}
+
+body.studyflow-dark .fc .fc-daygrid-day-number {
+  color: #e5e7eb !important;
+}
+
+body.studyflow-dark .fc .fc-day-other .fc-daygrid-day-number {
+  color: #64748b !important;
+}
+
+body.studyflow-dark .fc .fc-day-today {
+  background-color: rgba(79, 70, 229, 0.18) !important;
+}
+
+body.studyflow-dark .fc .fc-button-primary {
+  background-color: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+  color: white !important;
+}
+
+body.studyflow-dark .fc .fc-button-primary:hover {
+  background-color: #4338ca !important;
+  border-color: #4338ca !important;
+}
+
+body.studyflow-dark .fc .fc-daygrid-event {
+  color: white !important;
+  border-radius: 0.5rem !important;
+}
+
+/* Scrollbar */
+body.studyflow-dark * {
+  scrollbar-color: #4f46e5 #0f172a;
+}
+
+body.studyflow-dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+body.studyflow-dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+body.studyflow-dark ::-webkit-scrollbar-thumb {
+  background: #4f46e5;
+  border-radius: 999px;
+}
+
+body.studyflow-dark ::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
+
+/* Fix Dashboard Agenda Hari Ini - Dark Mode */
+body.studyflow-dark .dashboard-next-agenda-card {
+  background: linear-gradient(135deg, #111827, #1e1b4b) !important;
+  border: 1px solid rgba(129, 140, 248, 0.35) !important;
+  color: #f8fafc !important;
+}
+
+body.studyflow-dark .dashboard-next-agenda-card * {
+  color: #f8fafc !important;
+}
+
+body.studyflow-dark .dashboard-next-agenda-card .agenda-muted {
+  color: #cbd5e1 !important;
+}
+
+body.studyflow-dark .dashboard-next-agenda-card .agenda-label {
+  color: #c4b5fd !important;
+}
+
+/* Fix Dashboard Fokus Berikutnya - Dark Mode */
+body.studyflow-dark .dashboard-next-agenda-card {
+  background: linear-gradient(135deg, #0f172a, #1e1b4b) !important;
+  border-color: rgba(129, 140, 248, 0.35) !important;
+}
+
+body.studyflow-dark .dashboard-next-agenda-card h3 {
+  color: #ffffff !important;
+}
+
+body.studyflow-dark .dashboard-next-agenda-card p {
+  color: #cbd5e1 !important;
+}
+
+body.studyflow-dark .dashboard-next-agenda-card p:first-child {
+  color: #c4b5fd !important;
 }

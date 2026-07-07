@@ -1,54 +1,85 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
-import { getUser } from "src/api/auth"
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react"
+import api from "../api/axios"
 
 type User = {
   id: number
   name: string
   email: string
-  university?: string
-  major?: string
-  semester?: number
-} | null
+  university?: string | null
+  major?: string | null
+  semester?: string | number | null
+  created_at?: string
+  updated_at?: string
+}
 
 type UserContextType = {
-  user: User
+  user: User | null
   loading: boolean
-  fetchUser: () => Promise<void>
+  refreshUser: () => Promise<void>
+  setUser: (user: User | null) => void
   logout: () => void
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined)
 
 export function UserProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User>(null)
+  const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
 
-  const fetchUser = async () => {
+  const refreshUser = async () => {
+    const token = localStorage.getItem("token")
+
+    if (!token) {
+      setUser(null)
+      setLoading(false)
+      return
+    }
+
     try {
-      const token = localStorage.getItem("token")
-      if (token) {
-        const res = await getUser()
-        setUser(res.data)
+      setLoading(true)
+
+      const response = await api.get("/user")
+
+      setUser(response.data)
+    } catch (error: any) {
+      console.error("Gagal mengambil user:", error)
+
+      if (error?.response?.status === 401) {
+        localStorage.removeItem("token")
       }
-    } catch (error) {
-      console.error("Failed to fetch user:", error)
+
       setUser(null)
     } finally {
       setLoading(false)
     }
   }
 
-  useEffect(() => {
-    fetchUser()
-  }, [])
-
   const logout = () => {
-    setUser(null)
     localStorage.removeItem("token")
+    setUser(null)
+    setLoading(false)
   }
 
+  useEffect(() => {
+    refreshUser()
+  }, [])
+
   return (
-    <UserContext.Provider value={{ user, loading, fetchUser, logout }}>
+    <UserContext.Provider
+      value={{
+        user,
+        loading,
+        refreshUser,
+        setUser,
+        logout,
+      }}
+    >
       {children}
     </UserContext.Provider>
   )
@@ -56,8 +87,10 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
 export function useUser() {
   const context = useContext(UserContext)
+
   if (!context) {
-    throw new Error("useUser must be used within UserProvider")
+    throw new Error("useUser harus digunakan di dalam UserProvider")
   }
+
   return context
 }

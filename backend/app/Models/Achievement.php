@@ -9,6 +9,8 @@ class Achievement extends Model
 {
     use HasFactory;
 
+    protected $table = 'pencapaian';
+
     protected $fillable = [
         'user_id',
         'title',

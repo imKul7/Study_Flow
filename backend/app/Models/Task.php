@@ -9,6 +9,8 @@ class Task extends Model
 {
     use HasFactory;
 
+    protected $table = 'tugas';
+
     protected $fillable = [
         'user_id',
         'subject_id',

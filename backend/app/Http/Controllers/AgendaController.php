@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class AgendaController extends Controller
 {
-    // GET semua agenda user
+    // GET semua agenda milik user yang sedang login
     public function index(Request $request)
     {
         $agendas = Agenda::where('user_id', $request->user()->id)
@@ -18,79 +18,85 @@ class AgendaController extends Controller
         return response()->json($agendas);
     }
 
-    // CREATE agenda
+    // CREATE agenda baru
     public function store(Request $request)
-{
-    $request->validate([
-        'title' => 'required|string|max:255',
-        'category' => 'required|string',
-        'date' => 'required|date',
-        'start_time' => 'required',
-        'end_time' => 'nullable',
-        'priority' => 'required|string',
-        'color' => 'required|string',
-    ]);
+    {
+        $validated = $request->validate([
+    'title' => 'required|string|max:255',
+    'category' => 'required|string|max:100',
+    'date' => 'required|date',
+    'start_time' => 'nullable|date_format:H:i',
+    'end_time' => 'nullable|date_format:H:i',
+    'location' => 'nullable|string|max:255',
+    'description' => 'nullable|string',
+    'priority' => 'nullable|string|max:50',
+    'color' => 'nullable|string|max:50',
+    'is_completed' => 'boolean',
+]);
 
-    $user = $request->user();
+        $agenda = Agenda::create([
+            'user_id' => $request->user()->id,
+            'title' => $validated['title'],
+            'category' => $validated['category'],
+            'date' => $validated['date'],
+            'start_time' => $validated['start_time'] ?? null,
+            'end_time' => $validated['end_time'] ?? null,
+            'location' => $validated['location'] ?? null,
+            'description' => $validated['description'] ?? null,
+            'priority' => $validated['priority'] ?? 'medium',
+            'color' => $validated['color'] ?? '#3b82f6',
+            'is_completed' => $validated['is_completed'] ?? false,
+        ]);
 
-    if (!$user) {
         return response()->json([
-            'message' => 'Unauthorized - token tidak valid'
-        ], 401);
+            'message' => 'Agenda berhasil dibuat',
+            'data' => $agenda,
+        ], 201);
     }
 
-    $agenda = Agenda::create([
-        'user_id' => $user->id,
-        'title' => $request->title,
-        'category' => $request->category,
-        'date' => $request->date,
-        'start_time' => $request->start_time,
-        'end_time' => $request->end_time,
-        'priority' => $request->priority,
-        'color' => $request->color,
-    ]);
-
-    return response()->json([
-        'message' => 'Agenda berhasil dibuat',
-        'data' => $agenda
-    ]);
-}
-
-    // SHOW detail
-    public function show(Agenda $agenda)
+    // SHOW detail agenda
+    public function show(Request $request, Agenda $agenda)
     {
+        abort_unless($agenda->user_id === $request->user()->id, 403);
+
         return response()->json($agenda);
     }
 
-    // UPDATE
+    // UPDATE agenda
     public function update(Request $request, Agenda $agenda)
     {
+        abort_unless($agenda->user_id === $request->user()->id, 403);
+
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'category' => 'required|string',
-            'date' => 'required|date',
-            'start_time' => 'required',
-            'end_time' => 'nullable',
-            'priority' => 'required|string',
-            'color' => 'required|string',
-            'is_completed' => 'boolean'
+            'title' => 'sometimes|required|string|max:255',
+            'category' => 'sometimes|required|string|max:100',
+            'date' => 'sometimes|required|date',
+            'start_time' => 'nullable|date_format:H:i',
+            'end_time' => 'nullable|date_format:H:i',
+            'location' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
+            'priority' => 'nullable|string|max:50',
+            'color' => 'nullable|string|max:50',
+            'is_completed' => 'boolean',
         ]);
 
         $agenda->update($validated);
 
         return response()->json([
             'message' => 'Agenda berhasil diupdate',
-            'data' => $agenda
+            'data' => $agenda,
         ]);
     }
 
-    // DELETE
-    public function destroy(Agenda $agenda)
+    // DELETE agenda
+    public function destroy(Request $request, Agenda $agenda)
     {
+        abort_unless($agenda->user_id === $request->user()->id, 403);
+
         $agenda->delete();
 
         return response()->json([
-            'message' => 'Agenda berhasil dihapus'
+            'message' => 'Agenda berhasil dihapus',
         ]);
     }
 }

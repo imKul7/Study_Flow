@@ -9,28 +9,17 @@ class StudySession extends Model
 {
     use HasFactory;
 
+    protected $table = 'sesi_belajar';
+
     protected $fillable = [
         'user_id',
         'subject_id',
+        'title',
         'focus_time',
         'break_time',
         'duration',
         'status',
-        'started_at',
-        'ended_at',
     ];
-
-    protected function casts(): array
-    {
-        return [
-            'started_at' => 'datetime',
-            'ended_at' => 'datetime',
-        ];
-    }
-
-    // ========================
-    // RELATIONSHIPS
-    // ========================
 
     public function user()
     {

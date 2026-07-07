@@ -9,6 +9,8 @@ class Note extends Model
 {
     use HasFactory;
 
+    protected $table = 'catatan';
+
     protected $fillable = [
         'user_id',
         'subject_id',

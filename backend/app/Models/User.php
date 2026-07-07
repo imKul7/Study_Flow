@@ -48,6 +48,11 @@ class User extends Authenticatable
         return $this->hasMany(Task::class);
     }
 
+    public function agendas()
+{
+    return $this->hasMany(Agenda::class);
+}
+
     public function notes()
     {
         return $this->hasMany(Note::class);

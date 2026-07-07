@@ -9,6 +9,8 @@ class Subject extends Model
 {
     use HasFactory;
 
+    protected $table = 'mata_kuliah';
+
     protected $fillable = [
         'user_id',
         'name',

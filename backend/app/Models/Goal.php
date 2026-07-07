@@ -9,6 +9,8 @@ class Goal extends Model
 {
     use HasFactory;
 
+    protected $table = 'target_belajar';
+
     protected $fillable = [
         'user_id',
         'title',
