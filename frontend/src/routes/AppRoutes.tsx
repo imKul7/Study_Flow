@@ -1,30 +1,42 @@
-import { lazy, Suspense } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { lazy, Suspense } from "react"
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
 
-import AppLayout from "src/layouts/AppLayout";
-import ProtectedRoute from "./ProtectedRoute";
+import AppLayout from "src/layouts/AppLayout"
+import ProtectedRoute from "./ProtectedRoute"
 
-const Landing = lazy(() => import("src/pages/Landing"));
-const Login = lazy(() => import("src/pages/auth/Login"));
-const Register = lazy(() => import("src/pages/auth/Register"));
-const Dashboard = lazy(() => import("src/pages/dashboard/Dashboard"));
-const Subjects = lazy(() => import("src/pages/dashboard/Subjects"));
-const Tasks = lazy(() => import("src/pages/dashboard/Tasks"));
-const Calendar = lazy(() => import("src/pages/calendar/Calendar"));
-const Notes = lazy(() => import("src/pages/notes/Notes"));
-const Focus = lazy(() => import("src/pages/focus/Focus"));
-const Analytics = lazy(() => import("src/pages/analytics/Analytics"));
-const Settings = lazy(() => import("src/pages/settings/Settings"));
-const Profile = lazy(() => import("src/pages/account/Profile"));
+const Landing = lazy(() => import("src/pages/Landing"))
+const Login = lazy(() => import("src/pages/auth/Login"))
+const Register = lazy(() => import("src/pages/auth/Register"))
+
+const Dashboard = lazy(() => import("src/pages/dashboard/Dashboard"))
+const Subjects = lazy(() => import("src/pages/dashboard/Subjects"))
+const Tasks = lazy(() => import("src/pages/dashboard/Tasks"))
+const Calendar = lazy(() => import("src/pages/calendar/Calendar"))
+const Notes = lazy(() => import("src/pages/notes/Notes"))
+const Focus = lazy(() => import("src/pages/focus/Focus"))
+const Analytics = lazy(() => import("src/pages/analytics/Analytics"))
+const Settings = lazy(() => import("src/pages/settings/Settings"))
+const Profile = lazy(() => import("src/pages/account/Profile"))
+
+const AdminLayout = lazy(() => import("src/layouts/AdminLayout"))
+const AdminDashboard = lazy(() => import("src/pages/admin/AdminDashboard"))
+const AdminUsers = lazy(() => import("src/pages/admin/AdminUsers"))
+const AdminSubjects = lazy(() => import("src/pages/admin/AdminSubjects"))
+const AdminTasks = lazy(() => import("src/pages/admin/AdminTasks"))
+const AdminNotes = lazy(() => import("src/pages/admin/AdminNotes"))
+const AdminAgendas = lazy(() => import("src/pages/admin/AdminAgendas"))
+const AdminStudySessions = lazy(
+  () => import("src/pages/admin/AdminStudySessions")
+)
 
 function RouteLoading() {
   return (
-    <div className="flex min-h-[320px] items-center justify-center">
-      <div className="rounded-2xl border border-slate-200 bg-white/90 px-5 py-4 text-sm font-medium text-slate-600 shadow-sm">
+    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4">
+      <div className="rounded-3xl border border-white/10 bg-white/10 px-6 py-5 text-sm font-semibold text-slate-100 shadow-xl backdrop-blur">
         Memuat halaman...
       </div>
     </div>
-  );
+  )
 }
 
 export default function AppRoutes() {
@@ -54,9 +66,27 @@ export default function AppRoutes() {
             <Route path="/profile" element={<Profile />} />
           </Route>
 
-          <Route path="*" element={<Navigate to="/" />} />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute>
+                <AdminLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<Navigate to="/admin/dashboard" replace />} />
+            <Route path="dashboard" element={<AdminDashboard />} />
+            <Route path="users" element={<AdminUsers />} />
+            <Route path="subjects" element={<AdminSubjects />} />
+            <Route path="tasks" element={<AdminTasks />} />
+            <Route path="notes" element={<AdminNotes />} />
+            <Route path="agendas" element={<AdminAgendas />} />
+            <Route path="study-sessions" element={<AdminStudySessions />} />
+          </Route>
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
     </BrowserRouter>
-  );
+  )
 }
