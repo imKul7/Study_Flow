@@ -28,6 +28,8 @@ const AdminAgendas = lazy(() => import("src/pages/admin/AdminAgendas"))
 const AdminStudySessions = lazy(
   () => import("src/pages/admin/AdminStudySessions")
 )
+const AdminProfile = lazy(() => import("src/pages/admin/AdminProfile"))
+const AdminSettings = lazy(() => import("src/pages/admin/AdminSettings"))
 
 function RouteLoading() {
   return (
@@ -82,6 +84,8 @@ export default function AppRoutes() {
             <Route path="notes" element={<AdminNotes />} />
             <Route path="agendas" element={<AdminAgendas />} />
             <Route path="study-sessions" element={<AdminStudySessions />} />
+            <Route path="profile" element={<AdminProfile />} />
+            <Route path="settings" element={<AdminSettings />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

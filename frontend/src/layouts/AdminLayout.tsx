@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { NavLink, Outlet, useNavigate } from "react-router-dom"
 import {
   BarChart3,
@@ -9,13 +10,15 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Settings,
+  ShieldCheck,
   Timer,
+  UserCircle,
   Users,
 } from "lucide-react"
-import { useState } from "react"
 import { logout } from "src/api/auth"
 
-const adminMenus = [
+const masterMenus = [
   {
     title: "Dashboard",
     path: "/admin/dashboard",
@@ -53,9 +56,35 @@ const adminMenus = [
   },
 ]
 
+const accountMenus = [
+  {
+    title: "Profil Admin",
+    path: "/admin/profile",
+    icon: UserCircle,
+  },
+  {
+    title: "Pengaturan",
+    path: "/admin/settings",
+    icon: Settings,
+  },
+]
+
+const getStoredUser = () => {
+  try {
+    return JSON.parse(localStorage.getItem("user") || "null")
+  } catch {
+    return null
+  }
+}
+
 export default function AdminLayout() {
   const navigate = useNavigate()
   const [sidebarOpen, setSidebarOpen] = useState(false)
+
+  const user = getStoredUser()
+  const adminName = user?.name || "Administrator"
+  const adminEmail = user?.email || "admin@studyflow.local"
+  const adminRole = user?.role || "admin"
 
   const handleLogout = async () => {
     try {
@@ -64,17 +93,50 @@ export default function AdminLayout() {
       console.error(error)
     } finally {
       localStorage.removeItem("token")
+      localStorage.removeItem("auth_token")
+      localStorage.removeItem("access_token")
       localStorage.removeItem("user")
       localStorage.removeItem("role")
+
       navigate("/login", { replace: true })
     }
+  }
+
+  const renderMenu = (
+    menus: {
+      title: string
+      path: string
+      icon: typeof LayoutDashboard
+    }[]
+  ) => {
+    return menus.map((item) => {
+      const Icon = item.icon
+
+      return (
+        <NavLink
+          key={item.path}
+          to={item.path}
+          onClick={() => setSidebarOpen(false)}
+          className={({ isActive }) =>
+            `flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold transition ${
+              isActive
+                ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/25"
+                : "text-slate-300 hover:bg-white/10 hover:text-white"
+            }`
+          }
+        >
+          <Icon className="h-5 w-5" />
+          {item.title}
+        </NavLink>
+      )
+    })
   }
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <div className="flex min-h-screen">
         <aside
-          className={`fixed inset-y-0 left-0 z-40 w-72 border-r border-white/10 bg-slate-950/95 px-5 py-5 backdrop-blur-xl transition-transform duration-300 lg:static lg:translate-x-0 ${
+          className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-white/10 bg-slate-950/95 px-5 py-5 backdrop-blur-xl transition-transform duration-300 lg:static lg:translate-x-0 ${
             sidebarOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
@@ -91,37 +153,44 @@ export default function AdminLayout() {
             </div>
           </div>
 
-          <div className="mt-8">
-            <p className="px-3 text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
-              Master Data
-            </p>
+          <div className="mt-6 rounded-3xl border border-white/10 bg-white/[0.06] p-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600/20 text-indigo-200">
+                <ShieldCheck className="h-5 w-5" />
+              </div>
 
-            <nav className="mt-4 space-y-2">
-              {adminMenus.map((item) => {
-                const Icon = item.icon
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold text-white">
+                  {adminName}
+                </p>
+                <p className="truncate text-xs text-slate-400">{adminEmail}</p>
+              </div>
+            </div>
 
-                return (
-                  <NavLink
-                    key={item.path}
-                    to={item.path}
-                    onClick={() => setSidebarOpen(false)}
-                    className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold transition ${
-                        isActive
-                          ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/25"
-                          : "text-slate-300 hover:bg-white/10 hover:text-white"
-                      }`
-                    }
-                  >
-                    <Icon className="h-5 w-5" />
-                    {item.title}
-                  </NavLink>
-                )
-              })}
-            </nav>
+            <div className="mt-3 inline-flex rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 text-xs font-bold text-indigo-200">
+              {adminRole}
+            </div>
           </div>
 
-          <div className="absolute bottom-5 left-5 right-5">
+          <div className="mt-7 flex-1 overflow-y-auto pr-1">
+            <div>
+              <p className="px-3 text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
+                Master Data
+              </p>
+
+              <nav className="mt-4 space-y-2">{renderMenu(masterMenus)}</nav>
+            </div>
+
+            <div className="mt-8">
+              <p className="px-3 text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
+                Akun Admin
+              </p>
+
+              <nav className="mt-4 space-y-2">{renderMenu(accountMenus)}</nav>
+            </div>
+          </div>
+
+          <div className="mt-5 border-t border-white/10 pt-5">
             <button
               type="button"
               onClick={handleLogout}
@@ -149,6 +218,7 @@ export default function AdminLayout() {
                 <p className="text-xs font-semibold uppercase tracking-[0.25em] text-indigo-300">
                   Admin Area
                 </p>
+
                 <h2 className="mt-1 text-xl font-bold text-white">
                   Dashboard & Master Data
                 </h2>
