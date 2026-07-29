@@ -1,0 +1,6 @@
+RewriteEngine On
+
+RewriteRule ^storage/(.*)$ storage/app/public/$1 [L]
+
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]

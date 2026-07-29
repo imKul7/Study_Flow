@@ -18,6 +18,40 @@ use App\Http\Middleware\AdminMiddleware;
 
 /*
 |--------------------------------------------------------------------------
+| API Health Check
+|--------------------------------------------------------------------------
+| Route ini hanya untuk memastikan backend Laravel API hidup.
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/health', function () {
+    return response()->json([
+        'message' => 'StudyFlow API is running.',
+        'status' => 'ok',
+    ]);
+});
+
+/*
+|--------------------------------------------------------------------------
+| Login Route Name Fallback
+|--------------------------------------------------------------------------
+| Route ini penting untuk mencegah error:
+| Route [login] not defined.
+|
+| Saat user membuka route yang butuh token lewat browser biasa,
+| Laravel mencari route bernama "login". Karena aplikasi ini API,
+| maka kita kembalikan response JSON unauthenticated.
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/login', function () {
+    return response()->json([
+        'message' => 'Unauthenticated.',
+    ], 401);
+})->name('login');
+
+/*
+|--------------------------------------------------------------------------
 | Public Routes
 |--------------------------------------------------------------------------
 | Route di bawah ini bisa diakses tanpa login.
@@ -62,6 +96,12 @@ Route::post('/forgot-password', function (Request $request) {
 */
 
 Route::middleware('auth:sanctum')->group(function () {
+    /*
+    |--------------------------------------------------------------------------
+    | Authenticated User
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/user', function (Request $request) {
         return response()->json($request->user());
     });
@@ -141,4 +181,18 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/study-sessions', [AdminController::class, 'studySessions']);
         Route::delete('/study-sessions/{id}', [AdminController::class, 'deleteStudySession']);
     });
+});
+
+/*
+|--------------------------------------------------------------------------
+| API Fallback
+|--------------------------------------------------------------------------
+| Jika endpoint API tidak ditemukan, tampilkan JSON 404.
+|--------------------------------------------------------------------------
+*/
+
+Route::fallback(function () {
+    return response()->json([
+        'message' => 'Endpoint API tidak ditemukan.',
+    ], 404);
 });
