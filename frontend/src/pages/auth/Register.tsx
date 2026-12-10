@@ -102,8 +102,8 @@ export default function Register() {
       return
     }
 
-    if (form.password.length < 6) {
-      showNotification("error", "Password minimal 6 karakter")
+    if (form.password.length < 8) {
+      showNotification("error", "Password minimal 8 karakter")
       return
     }
 
@@ -283,12 +283,13 @@ export default function Register() {
                       onChange={(event) =>
                         updateForm("password", event.target.value)
                       }
-                      placeholder="Minimal 6 karakter"
+                      placeholder="Minimal 8 karakter"
                       className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-12 text-sm outline-none transition focus:border-indigo-300 focus:bg-white"
                     />
 
                     <button
                       type="button"
+                      aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
                       onClick={() => setShowPassword((current) => !current)}
                       className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-indigo-600"
                     >
@@ -321,6 +322,7 @@ export default function Register() {
 
                     <button
                       type="button"
+                      aria-label={showConfirmPassword ? "Sembunyikan konfirmasi password" : "Tampilkan konfirmasi password"}
                       onClick={() =>
                         setShowConfirmPassword((current) => !current)
                       }

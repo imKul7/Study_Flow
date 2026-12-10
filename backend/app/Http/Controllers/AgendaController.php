@@ -21,18 +21,20 @@ class AgendaController extends Controller
     // CREATE agenda baru
     public function store(Request $request)
     {
+        $this->normalizeTimeInputs($request);
+
         $validated = $request->validate([
-    'title' => 'required|string|max:255',
-    'category' => 'required|string|max:100',
-    'date' => 'required|date',
-    'start_time' => 'nullable|date_format:H:i',
-    'end_time' => 'nullable|date_format:H:i',
-    'location' => 'nullable|string|max:255',
-    'description' => 'nullable|string',
-    'priority' => 'nullable|string|max:50',
-    'color' => 'nullable|string|max:50',
-    'is_completed' => 'boolean',
-]);
+            'title' => 'required|string|max:255',
+            'category' => 'required|string|max:100',
+            'date' => 'required|date',
+            'start_time' => 'nullable|date_format:H:i',
+            'end_time' => 'nullable|date_format:H:i|after_or_equal:start_time',
+            'location' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
+            'priority' => 'nullable|string|max:50',
+            'color' => 'nullable|string|max:50',
+            'is_completed' => 'boolean',
+        ]);
 
         $agenda = Agenda::create([
             'user_id' => $request->user()->id,
@@ -67,6 +69,8 @@ class AgendaController extends Controller
     {
         abort_unless($agenda->user_id === $request->user()->id, 403);
 
+        $this->normalizeTimeInputs($request);
+
         $validated = $request->validate([
             'title' => 'sometimes|required|string|max:255',
             'category' => 'sometimes|required|string|max:100',
@@ -80,11 +84,27 @@ class AgendaController extends Controller
             'is_completed' => 'boolean',
         ]);
 
+        $startTime = array_key_exists('start_time', $validated)
+            ? $validated['start_time']
+            : ($agenda->start_time ? substr((string) $agenda->start_time, 0, 5) : null);
+        $endTime = array_key_exists('end_time', $validated)
+            ? $validated['end_time']
+            : ($agenda->end_time ? substr((string) $agenda->end_time, 0, 5) : null);
+
+        if ($startTime && $endTime && $endTime < $startTime) {
+            return response()->json([
+                'message' => 'Jam selesai harus sama dengan atau setelah jam mulai.',
+                'errors' => [
+                    'end_time' => ['Jam selesai harus sama dengan atau setelah jam mulai.'],
+                ],
+            ], 422);
+        }
+
         $agenda->update($validated);
 
         return response()->json([
             'message' => 'Agenda berhasil diupdate',
-            'data' => $agenda,
+            'data' => $agenda->fresh(),
         ]);
     }
 
@@ -98,5 +118,19 @@ class AgendaController extends Controller
         return response()->json([
             'message' => 'Agenda berhasil dihapus',
         ]);
+    }
+
+    private function normalizeTimeInputs(Request $request): void
+    {
+        foreach (['start_time', 'end_time'] as $field) {
+            if ($request->has($field) && is_string($request->input($field))) {
+                $value = trim($request->input($field));
+                if ($value === '') {
+                    $request->merge([$field => null]);
+                } elseif (preg_match('/^\d{2}:\d{2}:\d{2}$/', $value)) {
+                    $request->merge([$field => substr($value, 0, 5)]);
+                }
+            }
+        }
     }
 }

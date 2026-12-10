@@ -16,7 +16,8 @@ import {
   UserCircle,
   Users,
 } from "lucide-react"
-import { logout } from "src/api/auth"
+import { logout as apiLogout } from "src/api/auth"
+import { useUser } from "src/context/UserContext"
 
 const masterMenus = [
   {
@@ -79,25 +80,21 @@ const getStoredUser = () => {
 
 export default function AdminLayout() {
   const navigate = useNavigate()
+  const { user: contextUser, logout: clearUser } = useUser()
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
-  const user = getStoredUser()
+  const user = contextUser || getStoredUser()
   const adminName = user?.name || "Administrator"
   const adminEmail = user?.email || "admin@studyflow.local"
   const adminRole = user?.role || "admin"
 
   const handleLogout = async () => {
     try {
-      await logout()
+      await apiLogout()
     } catch (error) {
       console.error(error)
     } finally {
-      localStorage.removeItem("token")
-      localStorage.removeItem("auth_token")
-      localStorage.removeItem("access_token")
-      localStorage.removeItem("user")
-      localStorage.removeItem("role")
-
+      clearUser()
       navigate("/login", { replace: true })
     }
   }
@@ -232,6 +229,7 @@ export default function AdminLayout() {
 
                 <button
                   type="button"
+                  aria-label="Buka sidebar admin"
                   onClick={() => setSidebarOpen(true)}
                   className="rounded-2xl border border-white/10 bg-white/10 p-3 text-white lg:hidden"
                 >

@@ -1,21 +1,53 @@
-import { LogOut, User } from "lucide-react"
+import { LogOut, Menu, User } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import { useUser } from "src/context/UserContext"
 import { logout as apiLogout } from "src/api/auth"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
-export default function Topbar() {
+interface TopbarProps {
+  onOpenMenu?: () => void
+}
+
+export default function Topbar({ onOpenMenu }: TopbarProps) {
   const { user, logout } = useUser()
   const navigate = useNavigate()
   const [showDropdown, setShowDropdown] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setShowDropdown(false)
+      }
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setShowDropdown(false)
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside)
+    document.addEventListener("keydown", handleKeyDown)
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside)
+      document.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [])
 
   const handleLogout = async () => {
     try {
       await apiLogout()
-      logout()
-      navigate("/login")
     } catch (error) {
       console.error("Logout error:", error)
+    } finally {
+      setShowDropdown(false)
+      logout()
+      navigate("/login", { replace: true })
     }
   }
 
@@ -24,7 +56,18 @@ export default function Topbar() {
   return (
     <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-slate-200/80 bg-white/80 px-4 backdrop-blur-xl sm:px-6">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white">
+        {onOpenMenu && (
+          <button
+            type="button"
+            aria-label="Buka menu navigasi"
+            onClick={onOpenMenu}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 lg:hidden"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        )}
+
+        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-teal-500 font-semibold text-white">
           S
         </div>
         <div>
@@ -34,8 +77,11 @@ export default function Topbar() {
       </div>
 
       <div className="ml-4 flex items-center gap-4">
-        <div className="relative">
+        <div className="relative" ref={dropdownRef}>
           <button
+            type="button"
+            aria-label="Menu akun"
+            aria-expanded={showDropdown}
             onClick={() => setShowDropdown(!showDropdown)}
             className="flex items-center gap-3 rounded-full border border-slate-200 bg-white px-2 py-2 shadow-sm transition hover:border-indigo-200 hover:bg-slate-50 sm:px-3"
           >
@@ -55,6 +101,7 @@ export default function Topbar() {
                 <p className="mt-0.5 truncate text-xs text-slate-500">{user?.email || "Akun StudyFlow"}</p>
               </div>
               <button
+                type="button"
                 onClick={() => {
                   navigate("/profile")
                   setShowDropdown(false)
@@ -65,6 +112,7 @@ export default function Topbar() {
                 Profil Saya
               </button>
               <button
+                type="button"
                 onClick={handleLogout}
                 className="flex w-full items-center gap-3 border-t border-slate-100 px-4 py-3 text-left text-sm text-rose-700 transition hover:bg-rose-50"
               >
