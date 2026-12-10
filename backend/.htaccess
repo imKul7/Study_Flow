@@ -1,6 +1,46 @@
 RewriteEngine On
 
+# Jangan rewrite ulang path yang sudah masuk ke folder public/
+RewriteRule ^public/ - [L]
+
+# =========================
+# LARAVEL API
+# Semua endpoint /api masuk ke Laravel
+# Contoh: /api/login, /api/user, /api/health
+# =========================
+RewriteRule ^api(/.*)?$ public/index.php [L,QSA]
+
+# =========================
+# LARAVEL STORAGE
+# Jika nanti ada file upload/storage
+# =========================
 RewriteRule ^storage/(.*)$ storage/app/public/$1 [L]
 
-RewriteCond %{REQUEST_URI} !^/public/
-RewriteRule ^(.*)$ public/$1 [L]
+# =========================
+# REACT STATIC FILES
+# File hasil build React/Vite (hanya jika file benar-benar ada)
+# =========================
+RewriteCond %{DOCUMENT_ROOT}/public/assets/$1 -f
+RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+
+# Aset hilang di /assets/ jangan jatuh ke SPA index.html (harus 404)
+RewriteRule ^assets/ - [R=404,L]
+
+RewriteCond %{DOCUMENT_ROOT}/public/$1 -f
+RewriteRule ^(favicon\.svg|favicon\.ico|robots\.txt)$ public/$1 [L]
+
+# =========================
+# ROOT DOMAIN KE REACT
+# https://studyflow.xo.je
+# =========================
+RewriteRule ^$ public/index.html [L]
+
+# =========================
+# REACT ROUTER (SPA Fallback)
+# Hanya untuk route frontend jika bukan file/folder nyata dan bukan /api atau /storage
+# =========================
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/api(/|$)
+RewriteCond %{REQUEST_URI} !^/storage(/|$)
+RewriteRule ^(.*)$ public/index.html [L]

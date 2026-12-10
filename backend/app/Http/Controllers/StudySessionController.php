@@ -51,6 +51,9 @@ class StudySessionController extends Controller
         $duration = $validated['duration']
             ?? $focusTime;
 
+        $status = $this->normalizeStatus($validated['status'] ?? 'completed');
+        $now = now();
+
         $session = StudySession::create([
             'user_id' => $request->user()->id,
             'subject_id' => $validated['subject_id'] ?? null,
@@ -58,7 +61,9 @@ class StudySessionController extends Controller
             'focus_time' => $focusTime,
             'break_time' => $validated['break_time'] ?? 5,
             'duration' => $duration,
-            'status' => $this->normalizeStatus($validated['status'] ?? 'completed'),
+            'status' => $status,
+            'started_at' => $now,
+            'ended_at' => $status === 'completed' ? $now : null,
         ]);
 
         return response()->json([
@@ -171,12 +176,8 @@ class StudySessionController extends Controller
             return 'completed';
         }
 
-        if (in_array($status, ['running', 'active', 'berjalan', 'proses'])) {
-            return 'running';
-        }
-
-        if (in_array($status, ['paused', 'pause', 'jeda'])) {
-            return 'paused';
+        if (in_array($status, ['running', 'active', 'berjalan', 'proses', 'paused', 'pause', 'jeda'])) {
+            return 'active';
         }
 
         if (in_array($status, ['cancelled', 'canceled', 'batal'])) {

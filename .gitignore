@@ -1,27 +1,11 @@
-
 # Local env files
 .env
 backend/.env
 frontend/.env
 frontend/.env/
 
-
-# Local & generated files
-.env
-backend/.env
-frontend/.env
-frontend/.env/
+# Local & generated dependencies/build outputs
 backend/vendor/
 frontend/node_modules/
 frontend/dist/
-
-
-# Local & generated files
-.env
-backend/.env
-frontend/.env
-frontend/.env/
-backend/vendor/
-frontend/node_modules/
-frontend/dist/
-
+*.tsbuildinfo

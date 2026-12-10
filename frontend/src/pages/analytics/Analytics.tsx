@@ -282,7 +282,7 @@ export default function Analytics() {
   }, [agendas, today])
 
   const nextSchedule = upcomingSchedules.find(
-    (agenda) => !Boolean(agenda.is_completed)
+    (agenda) => !agenda.is_completed
   )
 
   const totalFocusMinutes = sessions.reduce(

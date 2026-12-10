@@ -11,6 +11,7 @@ type User = {
   id: number
   name: string
   email: string
+  role?: "admin" | "user"
   university?: string | null
   major?: string | null
   semester?: string | number | null
@@ -28,12 +29,35 @@ type UserContextType = {
 
 const UserContext = createContext<UserContextType | undefined>(undefined)
 
+const clearStoredAuth = () => {
+  localStorage.removeItem("token")
+  localStorage.removeItem("auth_token")
+  localStorage.removeItem("access_token")
+  localStorage.removeItem("user")
+  localStorage.removeItem("role")
+}
+
 export function UserProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
+  const [user, setUserState] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
 
+  const setUser = (nextUser: User | null) => {
+    setUserState(nextUser)
+
+    if (nextUser) {
+      localStorage.setItem("user", JSON.stringify(nextUser))
+      localStorage.setItem("role", nextUser.role === "admin" ? "admin" : "user")
+    } else {
+      localStorage.removeItem("user")
+      localStorage.removeItem("role")
+    }
+  }
+
   const refreshUser = async () => {
-    const token = localStorage.getItem("token")
+    const token =
+      localStorage.getItem("token") ||
+      localStorage.getItem("auth_token") ||
+      localStorage.getItem("access_token")
 
     if (!token) {
       setUser(null)
@@ -45,13 +69,14 @@ export function UserProvider({ children }: { children: ReactNode }) {
       setLoading(true)
 
       const response = await api.get("/user")
+      const resolvedUser = response.data?.data || response.data
 
-      setUser(response.data)
+      setUser(resolvedUser)
     } catch (error: any) {
       console.error("Gagal mengambil user:", error)
 
       if (error?.response?.status === 401) {
-        localStorage.removeItem("token")
+        clearStoredAuth()
       }
 
       setUser(null)
@@ -61,7 +86,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   }
 
   const logout = () => {
-    localStorage.removeItem("token")
+    clearStoredAuth()
     setUser(null)
     setLoading(false)
   }

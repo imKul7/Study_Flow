@@ -57,6 +57,7 @@ class AdminController extends Controller
                 'created_at',
                 'updated_at'
             )
+            ->withCount(['subjects', 'tasks', 'notes', 'agendas', 'studySessions'])
             ->latest()
             ->get()
             ->map(function ($user) {
@@ -68,11 +69,11 @@ class AdminController extends Controller
                     'university' => $user->university,
                     'major' => $user->major,
                     'semester' => $user->semester,
-                    'subjects_count' => Subject::where('user_id', $user->id)->count(),
-                    'tasks_count' => Task::where('user_id', $user->id)->count(),
-                    'notes_count' => Note::where('user_id', $user->id)->count(),
-                    'agendas_count' => Agenda::where('user_id', $user->id)->count(),
-                    'study_sessions_count' => StudySession::where('user_id', $user->id)->count(),
+                    'subjects_count' => $user->subjects_count,
+                    'tasks_count' => $user->tasks_count,
+                    'notes_count' => $user->notes_count,
+                    'agendas_count' => $user->agendas_count,
+                    'study_sessions_count' => $user->study_sessions_count,
                     'created_at' => $user->created_at,
                     'updated_at' => $user->updated_at,
                 ];
@@ -114,6 +115,7 @@ class AdminController extends Controller
         }
 
         DB::transaction(function () use ($user) {
+            $user->tokens()->delete();
             StudySession::where('user_id', $user->id)->delete();
             Agenda::where('user_id', $user->id)->delete();
             Note::where('user_id', $user->id)->delete();
@@ -172,11 +174,13 @@ class AdminController extends Controller
     {
         $subject = Subject::findOrFail($id);
 
-        StudySession::where('subject_id', $subject->id)->update([
-            'subject_id' => null,
-        ]);
+        DB::transaction(function () use ($subject) {
+            StudySession::where('subject_id', $subject->id)->update([
+                'subject_id' => null,
+            ]);
 
-        $subject->delete();
+            $subject->delete();
+        });
 
         return response()->json([
             'message' => 'Data mata kuliah berhasil dihapus.',

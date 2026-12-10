@@ -21,8 +21,6 @@ type LoginForm = {
 
 type ForgotForm = {
   email: string
-  password: string
-  passwordConfirmation: string
 }
 
 type UserRole = "admin" | "user"
@@ -74,14 +72,9 @@ export default function Login() {
 
   const [forgotForm, setForgotForm] = useState<ForgotForm>({
     email: "",
-    password: "",
-    passwordConfirmation: "",
   })
 
   const [showPassword, setShowPassword] = useState(false)
-  const [showForgotPassword, setShowForgotPassword] = useState(false)
-  const [showForgotConfirmPassword, setShowForgotConfirmPassword] =
-    useState(false)
 
   const [loading, setLoading] = useState(false)
   const [notification, setNotification] = useState<NotificationState>(null)
@@ -176,29 +169,10 @@ export default function Login() {
       return
     }
 
-    if (!forgotForm.password) {
-      showNotification("error", "Password baru wajib diisi")
-      return
-    }
-
-    if (forgotForm.password.length < 6) {
-      showNotification("error", "Password baru minimal 6 karakter")
-      return
-    }
-
-    if (forgotForm.password !== forgotForm.passwordConfirmation) {
-      showNotification("error", "Konfirmasi password tidak sama")
-      return
-    }
-
     try {
       setLoading(true)
 
-      await forgotPassword({
-        email,
-        password: forgotForm.password,
-        password_confirmation: forgotForm.passwordConfirmation,
-      })
+      const response = await forgotPassword({ email })
 
       setForm((current) => ({
         ...current,
@@ -206,16 +180,12 @@ export default function Login() {
         password: "",
       }))
 
-      setForgotForm({
-        email: "",
-        password: "",
-        passwordConfirmation: "",
-      })
+      setForgotForm({ email: "" })
 
-      setMode("login")
       showNotification(
         "success",
-        "Password berhasil diperbarui. Silakan login dengan password baru."
+        response.data?.message ||
+          "Jika email terdaftar, tautan reset password telah dikirim ke email Anda."
       )
     } catch (error) {
       console.error(error)
@@ -299,7 +269,7 @@ export default function Login() {
                   <p className="mt-1 text-sm text-slate-500">
                     {mode === "login"
                       ? "Login untuk membuka dashboard StudyFlow"
-                      : "Atur ulang password akun StudyFlow"}
+                      : "Masukkan email untuk menerima tautan reset password"}
                   </p>
                 </div>
               </div>
@@ -367,6 +337,7 @@ export default function Login() {
 
                       <button
                         type="button"
+                        aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
                         onClick={() => setShowPassword((current) => !current)}
                         className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-indigo-600"
                       >
@@ -436,10 +407,7 @@ export default function Login() {
                         type="email"
                         value={forgotForm.email}
                         onChange={(event) =>
-                          setForgotForm((current) => ({
-                            ...current,
-                            email: event.target.value,
-                          }))
+                          setForgotForm({ email: event.target.value })
                         }
                         placeholder="Masukkan email akun"
                         className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-indigo-300 focus:bg-white"
@@ -447,79 +415,11 @@ export default function Login() {
                     </div>
                   </div>
 
-                  <div className="grid gap-2">
-                    <label className="text-sm font-semibold text-slate-700">
-                      Password Baru
-                    </label>
-
-                    <div className="relative">
-                      <Lock className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-
-                      <input
-                        type={showForgotPassword ? "text" : "password"}
-                        value={forgotForm.password}
-                        onChange={(event) =>
-                          setForgotForm((current) => ({
-                            ...current,
-                            password: event.target.value,
-                          }))
-                        }
-                        placeholder="Minimal 6 karakter"
-                        className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-12 text-sm outline-none transition focus:border-indigo-300 focus:bg-white"
-                      />
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setShowForgotPassword((current) => !current)
-                        }
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-indigo-600"
-                      >
-                        {showForgotPassword ? (
-                          <EyeOff className="h-4 w-4" />
-                        ) : (
-                          <Eye className="h-4 w-4" />
-                        )}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="grid gap-2">
-                    <label className="text-sm font-semibold text-slate-700">
-                      Konfirmasi Password Baru
-                    </label>
-
-                    <div className="relative">
-                      <Lock className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-
-                      <input
-                        type={showForgotConfirmPassword ? "text" : "password"}
-                        value={forgotForm.passwordConfirmation}
-                        onChange={(event) =>
-                          setForgotForm((current) => ({
-                            ...current,
-                            passwordConfirmation: event.target.value,
-                          }))
-                        }
-                        placeholder="Ulangi password baru"
-                        className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-12 text-sm outline-none transition focus:border-indigo-300 focus:bg-white"
-                      />
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setShowForgotConfirmPassword((current) => !current)
-                        }
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-indigo-600"
-                      >
-                        {showForgotConfirmPassword ? (
-                          <EyeOff className="h-4 w-4" />
-                        ) : (
-                          <Eye className="h-4 w-4" />
-                        )}
-                      </button>
-                    </div>
-                  </div>
+                  <p className="text-xs leading-5 text-slate-500">
+                    Tautan pemulihan hanya berlaku terbatas dan dapat digunakan
+                    satu kali. Password dan sesi aktif Anda tidak akan berubah
+                    sebelum reset diselesaikan.
+                  </p>
 
                   <button
                     type="submit"
@@ -532,8 +432,18 @@ export default function Login() {
                       <KeyRound className="h-4 w-4" />
                     )}
 
-                    Simpan Password Baru
+                    Kirim Tautan Reset Password
                   </button>
+
+                  <p className="pt-2 text-center text-sm text-slate-500">
+                    Sudah punya tautan atau token reset?{" "}
+                    <Link
+                      to="/reset-password"
+                      className="font-semibold text-indigo-600 hover:text-indigo-700"
+                    >
+                      Atur password baru
+                    </Link>
+                  </p>
                 </form>
               )}
             </div>

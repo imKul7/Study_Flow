@@ -1,11 +1,7 @@
 <?php
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Validation\ValidationException;
-
-use App\Models\User;
 
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Api\AuthController;
@@ -59,32 +55,13 @@ Route::get('/login', function () {
 |--------------------------------------------------------------------------
 */
 
-Route::post('/register', [AuthController::class, 'register']);
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
 
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 
-Route::post('/forgot-password', function (Request $request) {
-    $validated = $request->validate([
-        'email' => ['required', 'email'],
-        'password' => ['required', 'string', 'min:6', 'confirmed'],
-    ]);
+Route::post('/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:5,1');
 
-    $user = User::where('email', $validated['email'])->first();
-
-    if (!$user) {
-        throw ValidationException::withMessages([
-            'email' => ['Email tidak ditemukan.'],
-        ]);
-    }
-
-    $user->forceFill([
-        'password' => Hash::make($validated['password']),
-    ])->save();
-
-    return response()->json([
-        'message' => 'Password berhasil diperbarui. Silakan login dengan password baru.',
-    ]);
-});
+Route::post('/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:5,1');
 
 /*
 |--------------------------------------------------------------------------
@@ -107,25 +84,26 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::put('/user/profile', function (Request $request) {
+        if ($request->has('semester') && is_string($request->input('semester'))) {
+            $trimmedSemester = trim($request->input('semester'));
+            $request->merge([
+                'semester' => $trimmedSemester === '' ? null : $trimmedSemester,
+            ]);
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'university' => ['nullable', 'string', 'max:255'],
             'major' => ['nullable', 'string', 'max:255'],
-            'semester' => ['nullable'],
+            'semester' => ['nullable', 'integer', 'min:1', 'max:14'],
         ]);
 
         $user = $request->user();
 
-        $semester = $validated['semester'] ?? null;
-
-        if (is_string($semester)) {
-            $semester = trim($semester);
-        }
-
         $user->name = $validated['name'];
         $user->university = $validated['university'] ?? null;
         $user->major = $validated['major'] ?? null;
-        $user->semester = $semester;
+        $user->semester = $validated['semester'] ?? null;
 
         $user->save();
 

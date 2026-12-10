@@ -147,11 +147,13 @@ export default function Tasks() {
     }, 3500)
   }
 
-  const loadTasks = async () => {
+  const loadTasks = async (signal?: AbortSignal) => {
     try {
       setLoading(true)
 
-      const res = await getTasks()
+      const res = await getTasks(signal ? { signal } : undefined)
+
+      if (signal?.aborted) return
 
       setTasks(
         (res.data || []).map((task: any) => ({
@@ -164,16 +166,26 @@ export default function Tasks() {
           updated_at: task.updated_at,
         }))
       )
-    } catch (error) {
+    } catch (error: any) {
+      if (signal?.aborted || error?.code === "ERR_CANCELED") {
+        return
+      }
       console.error(error)
       showNotification("error", getErrorMessage(error))
     } finally {
-      setLoading(false)
+      if (!signal?.aborted) {
+        setLoading(false)
+      }
     }
   }
 
   useEffect(() => {
-    loadTasks()
+    const controller = new AbortController()
+    loadTasks(controller.signal)
+
+    return () => {
+      controller.abort()
+    }
   }, [])
 
   const completedTasks = tasks.filter((task) => task.completed).length

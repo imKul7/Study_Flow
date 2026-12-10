@@ -15,6 +15,13 @@ class NoteController extends Controller
         );
     }
 
+    public function show(Request $request, Note $note)
+    {
+        abort_unless($note->user_id === $request->user()->id, 403);
+
+        return response()->json($note);
+    }
+
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -35,13 +42,13 @@ class NoteController extends Controller
         abort_unless($note->user_id === $request->user()->id, 403);
 
         $data = $request->validate([
-            'title' => 'nullable|string|max:255',
-            'content' => 'nullable|string',
+            'title' => 'sometimes|required|string|max:255',
+            'content' => 'sometimes|required|string',
         ]);
 
         $note->update($data);
 
-        return response()->json($note);
+        return response()->json($note->fresh());
     }
 
     public function destroy(Request $request, Note $note)

@@ -7,6 +7,7 @@ import ProtectedRoute from "./ProtectedRoute"
 const Landing = lazy(() => import("src/pages/Landing"))
 const Login = lazy(() => import("src/pages/auth/Login"))
 const Register = lazy(() => import("src/pages/auth/Register"))
+const ResetPassword = lazy(() => import("src/pages/auth/ResetPassword"))
 
 const Dashboard = lazy(() => import("src/pages/dashboard/Dashboard"))
 const Subjects = lazy(() => import("src/pages/dashboard/Subjects"))
@@ -49,6 +50,7 @@ export default function AppRoutes() {
           <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
 
           <Route
             element={
@@ -71,7 +73,7 @@ export default function AppRoutes() {
           <Route
             path="/admin"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requiredRole="admin">
                 <AdminLayout />
               </ProtectedRoute>
             }

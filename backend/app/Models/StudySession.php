@@ -19,6 +19,8 @@ class StudySession extends Model
         'break_time',
         'duration',
         'status',
+        'started_at',
+        'ended_at',
     ];
 
     public function user()

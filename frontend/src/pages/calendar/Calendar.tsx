@@ -236,7 +236,7 @@ export default function Calendar() {
   })
 
   const nextSchedule = upcomingSchedules.find(
-    (agenda) => !Boolean(agenda.is_completed)
+    (agenda) => !agenda.is_completed
   )
 
   const resetForm = () => {
@@ -300,7 +300,7 @@ export default function Calendar() {
   }
 
   const handleToggleComplete = async (agenda: AgendaItem) => {
-    const nextStatus = !Boolean(agenda.is_completed)
+    const nextStatus = !agenda.is_completed
 
     setAgendas((current) =>
       current.map((item) =>
@@ -921,7 +921,7 @@ export default function Calendar() {
                     <div
                       key={agenda.id}
                       className={`rounded-3xl border p-4 transition ${
-                        Boolean(agenda.is_completed)
+                        agenda.is_completed
                           ? "calendar-completed-item border-emerald-200 bg-emerald-50/70"
                           : "calendar-list-item border-slate-200 bg-slate-50/80 hover:border-indigo-200 hover:bg-indigo-50/60"
                       }`}
@@ -930,9 +930,10 @@ export default function Calendar() {
                         <div className="flex min-w-0 items-start gap-4">
                           <button
                             type="button"
+                            aria-label={agenda.is_completed ? "Tandai belum selesai" : "Tandai selesai"}
                             onClick={() => handleToggleComplete(agenda)}
                             className={`mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border transition ${
-                              Boolean(agenda.is_completed)
+                              agenda.is_completed
                                 ? "border-emerald-200 bg-emerald-100 text-emerald-700"
                                 : "border-slate-200 bg-white text-slate-400 hover:text-emerald-600"
                             }`}
@@ -943,7 +944,7 @@ export default function Calendar() {
                           <div className="min-w-0">
                             <h3
                               className={`truncate text-base font-bold ${
-                                Boolean(agenda.is_completed)
+                                agenda.is_completed
                                   ? "calendar-list-muted text-slate-400 line-through"
                                   : "calendar-list-title text-slate-950"
                               }`}

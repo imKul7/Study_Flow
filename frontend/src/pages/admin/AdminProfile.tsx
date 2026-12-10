@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react"
 import { Loader2, Save, ShieldCheck, UserCircle } from "lucide-react"
 import { getUser, updateProfile } from "src/api/auth"
+import { useUser } from "src/context/UserContext"
 
 type AdminProfileForm = {
   name: string
@@ -12,6 +13,7 @@ type AdminProfileForm = {
 }
 
 export default function AdminProfile() {
+  const { setUser } = useUser()
   const [form, setForm] = useState<AdminProfileForm>({
     name: "",
     email: "",
@@ -68,7 +70,9 @@ export default function AdminProfile() {
 
       const user = response.data?.data || response.data
 
-      localStorage.setItem("user", JSON.stringify(user))
+      if (user) {
+        setUser(user)
+      }
       setMessage("Profil admin berhasil diperbarui.")
     } catch (error) {
       console.error(error)

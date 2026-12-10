@@ -21,6 +21,11 @@ export type LoginPayload = {
 
 export type ForgotPasswordPayload = {
   email: string
+}
+
+export type ResetPasswordPayload = {
+  email: string
+  token: string
   password: string
   password_confirmation: string
 }
@@ -52,6 +57,10 @@ export const forgotPassword = (data: ForgotPasswordPayload) => {
   return api.post("/forgot-password", data)
 }
 
+export const resetPassword = (data: ResetPasswordPayload) => {
+  return api.post("/reset-password", data)
+}
+
 export const updateProfile = (data: UpdateProfilePayload) => {
   return api.put("/user/profile", data)
 }
@@ -80,8 +89,8 @@ export const deleteSubject = (id: number) => {
 // TASKS / TUGAS
 // =====================
 
-export const getTasks = () => {
-  return api.get("/tasks")
+export const getTasks = (config?: { signal?: AbortSignal }) => {
+  return api.get("/tasks", config)
 }
 
 export const createTask = (data: any) => {
